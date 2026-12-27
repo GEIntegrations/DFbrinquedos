@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DF Brinquedos | Diversão para seu evento</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a class="brand" href="#inicio" data-page="inicio">
+                <img src="logo.jpg" width="160px" alt="DF Brinquedos" >
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+            <div class="links" id="navLinks">
+                <a href="#inicio" data-page="inicio">Início</a><a href="#sobre" data-page="sobre">Sobre nós</a><a
+                    href="#brinquedos" data-page="brinquedos">Brinquedos</a><a href="#contato"
+                    data-page="contato">Contato</a>
+                <a href="#admin" data-page="admin">Administrador</a><button class="cart-pill" data-page="carrinho">Meu carrinho (<span id="cartCount">0</span>)</button>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="page active" id="page-inicio">
+            <div class="hero">
+                <div class="hero-content"><span class="eyebrow">Diversão garantida para seu evento</span>
+                    <h1>Seu evento merece momentos inesquecíveis.</h1>
+                    <p>Brinquedos infláveis, atrações e diversão para festas infantis e eventos em Brasília e região.
+                        Escolha seus favoritos e monte seu pedido de locação.</p>
+                    <div class="hero-actions"><button class="btn btn-primary" data-page="brinquedos">Explorar brinquedos
+                            →</button><button class="btn btn-outline" data-page="contato">Falar com a equipe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-grid">
+                <div class="feature">
+                    <div>🎉</div><b>Mais diversão</b><span>Atrações para diferentes idades e tipos de evento.</span>
+                </div>
+                <div class="feature">
+                    <div>🧑‍✈️</div><b>Monitores treinados</b><span>Equipe preparada para acompanhar as
+                        atividades.</span>
+                </div>
+                <div class="feature">
+                    <div>✨</div><b>Brinquedos higienizados</b><span>Cuidado e atenção para proporcionar uma boa
+                        experiência.</span>
+                </div>
+            </div>
+            <div class="section-head">
+                <div>
+                    <h2>Conheça nossos brinquedos</h2>
+                    <p>Veja as opções e adicione quantas quiser ao seu pedido.</p>
+                </div><button class="btn btn-blue" data-page="brinquedos">Ver catálogo completo</button>
+            </div>
+            <div class="grid" id="featuredGrid"></div>
+        </section>
+        <section class="page" id="page-sobre">
+            <div class="section-head">
+                <div>
+                    <h2>Sobre a DF Brinquedos</h2>
+                    <p>Locação de brinquedos para festas e eventos.</p>
+                </div>
+            </div>
+            <div class="about-grid"><img src="https://dfbrinquedos.com.br/site/hm/fototxt/foto5.jpg?08214756"
+                    alt="Brinquedo inflável da DF Brinquedos">
+                <div>
+                    <h2>Levamos diversão até sua comemoração</h2>
+                    <p>Trabalhamos com locação de brinquedos infláveis, cama elástica, tobogã, toboágua, touro mecânico,
+                        piscina de bolinhas, futebol de sabão, corrida de obstáculos e totó.</p>
+                    <p>Nossos brinquedos vão com monitores treinados e uniformizados, para ajudar a proporcionar um
+                        evento divertido e organizado.</p>
+                    <p><strong>Região de atendimento:</strong> Brasília, Samambaia, Gama, Taguatinga, Águas Claras,
+                        Guará, Núcleo Bandeirante, Lago Sul, Lago Norte e outras regiões do DF, além de Santo Antônio do
+                        Descoberto-GO. Consulte disponibilidade para sua localidade.</p><button class="btn btn-primary"
+                        data-page="brinquedos">Escolher brinquedos</button>
+                </div>
+            </div>
+        </section>
+        <section class="page" id="page-brinquedos">
+            <div class="section-head">
+                <div>
+                    <h2>Brinquedos para locação</h2>
+                    <p>Selecione um ou mais brinquedos para montar seu orçamento.</p>
+                </div>
+            </div>
+            <div class="catalog-tools"><input class="search" id="searchInput" placeholder="Buscar brinquedo..."><span id="catalogCount" class="muted-note">12 opções no catálogo</span></div>
+            <div class="grid" id="catalogGrid"></div>
+        </section>
+        <section class="page" id="page-detalhe"><button class="btn btn-outline" id="backCatalog">← Voltar ao
+                catálogo</button>
+            <div id="detailContent" style="margin-top:18px"></div>
+        </section>
+        <section class="page" id="page-carrinho">
+            <div class="section-head">
+                <div>
+                    <h2>Meu pedido de locação</h2>
+                    <p>Revise os brinquedos, defina a duração e confira a estimativa.</p>
+                </div>
+            </div>
+            <div class="cart-layout">
+                <div class="panel">
+                    <h3>Brinquedos escolhidos</h3>
+                    <div id="cartItems"></div>
+                    <div class="field">
+                        <label for="duration">Duração desejada</label><select id="duration">
+                            <option value="4">4 horas</option>
+                            <option value="5">5 horas</option>
+                            <option value="6">6 horas</option>
+                            <option value="8">8 horas</option>
+                            <option value="12">Diária (12 horas)</option>
+                        </select></div>
+                    <div class="notice">Os preços de locação não estão informados no arquivo original. O total será
+                        apresentado como orçamento a confirmar pela equipe, sem inventar valores.</div>
+                </div>
+                <div class="panel">
+                    <h3>Resumo do orçamento</h3>
+                    <div id="summaryItems"></div>
+                    <div class="total-line"><span>Duração</span><strong id="summaryDuration">4 horas</strong></div>
+                    <div class="total-line"><span>Estimativa</span><strong class="total">A confirmar</strong></div>
+                    <p class="small">A equipe confirmará valores, disponibilidade, entrega e condições pelo WhatsApp.
+                    </p><button class="btn btn-primary" style="width:100%;margin-top:12px" id="goForm">Continuar para os
+                        dados →</button>
+                </div>
+            </div>
+        </section>
+        <section class="page" id="page-contato">
+            <div class="section-head">
+                <div>
+                    <h2>Solicitar orçamento</h2>
+                    <p>Preencha os dados para enviar sua solicitação diretamente ao WhatsApp.</p>
+                </div>
+            </div>
+            <div class="cart-layout">
+                <form class="panel" id="quoteForm">
+                    <h3>Seus dados</h3>
+                    <div class="field"><label for="customerName">Nome completo *</label><input id="customerName"
+                            required placeholder="Como podemos te chamar?"></div>
+                    <div class="field"><label for="eventDate">Data do evento *</label><input id="eventDate" type="date"
+                            required></div>
+                    <div class="field"><label for="contactMethod">Meio de contato preferido *</label><select
+                            id="contactMethod" required>
+                            <option value="">Selecione</option>
+                            <option>WhatsApp</option>
+                            <option>Ligação</option>
+                            <option>E-mail</option>
+                        </select></div>
+                    <div class="field"><label for="contactInfo">Telefone / e-mail para contato *</label><input
+                            id="contactInfo" required placeholder="Informe seu telefone ou e-mail"></div>
+                    <div class="field"><label for="eventLocation">Endereço do evento *</label><input
+                            id="eventLocation" required placeholder="Bairro, cidade ou endereço"></div>
+                    <div class="field"><label for="extraNotes">Observações (opcional)</label><input id="extraNotes"
+                            placeholder="Detalhes adicionais"></div><button class="btn btn-primary" type="submit"
+                        style="width:100%">Enviar pedido pelo WhatsApp</button>
+                </form>
+                <div class="panel">
+                    <h3>Resumo da solicitação</h3>
+                    <div id="formSummary"></div>
+                    <div class="notice">Ao clicar em enviar, o WhatsApp será aberto com a mensagem preenchida. Você
+                        poderá revisar e enviar para nossa equipe.</div>
+                </div>
+            </div>
+        </section>
+    <section class="page" id="page-admin"><div class="section-head"><div><h2>Área administrativa</h2><p>Protótipo local • dados armazenados neste navegador</p></div></div>
+<div id="adminLogin" class="panel"><h3>Acesso administrativo</h3><form id="loginForm"><div class="field"><label>Senha de demonstração</label><input id="adminPass" type="password" required></div><button class="btn btn-primary">Entrar</button></form><p id="loginError"></p></div>
+<div id="adminPanel" hidden><div class="feature-grid"><div class="panel"><b id="statProducts"></b><p>Brinquedos cadastrados</p></div><div class="panel"><b id="statLeads"></b><p>Solicitações recebidas</p></div><div class="panel"><b id="statNew"></b><p>Novas solicitações</p></div></div>
+<div class="panel"><h3>Cadastrar ou editar brinquedo</h3><form id="productForm"><input id="editId" type="hidden"><div class="field"><label>Nome</label><input id="editName" required></div><div class="field"><label>Descrição</label><input id="editDesc" required></div><div class="field"><label>URL da imagem</label><input id="editImage" type="url"></div><div class="field"><label>Enviar imagem do computador</label><input id="editFile" type="file" accept="image/*"></div><button class="btn btn-primary">Salvar brinquedo</button> <button type="reset" class="btn btn-outline">Limpar</button></form><div id="adminProducts"></div></div>
+<div class="panel"><h3>Clientes interessados</h3><div id="adminLeads"></div></div><button id="logout" class="btn btn-outline">Sair</button></div></section></main>
+    <footer class="footer"><strong>DF BRINQUEDOS</strong>
+        <p>Locação de brinquedos para festas e eventos no Distrito Federal.</p>
+        <p>WhatsApp: (61) 99165-4484</p><small>© <span id="year"></span> DF Brinquedos. Todos os direitos
+            reservados.</small>
+    </footer>
+    <a class="float-wa"
+        href="https://wa.me/5561991654484?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20a%20loca%C3%A7%C3%A3o%20de%20brinquedos."
+        target="_blank" rel="noopener" aria-label="WhatsApp">◉</a>
+    <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-label="Detalhes do brinquedo">
+        <div class="modal"><button class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+    
+</body>
+
+</html>
